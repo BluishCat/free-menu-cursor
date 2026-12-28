@@ -54,6 +54,7 @@ namespace FMC
 		alignOnOpen = ReadBool("bAlignOnOpen", true);
 		reclipOnClose = ReadBool("bReclipOnClose", true);
 		hideOSCursorInsideWindow = ReadBool("bHideOSCursorInsideWindow", true);
+		unclipInBackground = ReadBool("bUnclipInBackground", true);
 		menuCursorSpeed = std::clamp(ReadFloat("fMenuCursorSpeed", 1.0f), 0.1f, 4.0f);
 		menuPointerPrecision = std::clamp(static_cast<int>(std::lround(ReadFloat("iMenuPointerPrecision", -1.0f))), -1, 1);  // GetPrivateProfileInt turns negatives into 0
 		freeCursorKey = std::clamp(ReadIntAuto("iFreeCursorKey", 0x9D), 0, 0xFF);

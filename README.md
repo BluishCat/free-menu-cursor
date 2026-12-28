@@ -30,6 +30,7 @@ Settings page in SKSE Menu Framework:
 | Skyrim VR | Not supported |
 
 - **SSE Display Tweaks:** cursor locking is handled while a menu is open. `LockCursor` can stay as it is.
+- **Starting the game in the background:** with Display Tweaks `LockCursor`, the mouse used to get trapped in (and jump onto) the game window while Skyrim loaded behind another app. Since 0.3.2 the plugin refuses those clips while another app is in front, and frees the mouse if something else traps it (`bUnclipInBackground=1`, read at game start). The lock in play is unchanged.
 - Mods that also hook the input dispatch (for example SKSE Menu Framework and Hotkey Atlas) chain correctly.
 - ImGui overlays that show without a vanilla menu are not detected yet. Use the free-cursor key with those.
 

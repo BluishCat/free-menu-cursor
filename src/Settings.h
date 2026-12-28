@@ -15,6 +15,10 @@ namespace FMC
 		bool alignOnOpen{ true };
 		bool reclipOnClose{ true };
 		bool hideOSCursorInsideWindow{ true };
+		// Release a cursor clip to the game window while another app is in front (INI only,
+		// read at game start). Undoes SSE Display Tweaks LockCursor trapping the mouse while
+		// the game loads in the background.
+		bool unclipInBackground{ true };
 		// Windows pointer while the menu cursor is free (the in-game cursor follows it).
 		// 1.0 = leave the Windows setting alone; otherwise multiply its effective speed.
 		float menuCursorSpeed{ 1.0f };

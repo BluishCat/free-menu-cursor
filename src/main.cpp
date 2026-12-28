@@ -7,10 +7,13 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 
 	FMC::RestorePointerFromLastRun();
 	FMC::InstallHooks();
+	FMC::StartBackgroundUnclip();
 
 	const auto messaging = SKSE::GetMessagingInterface();
 	if (!messaging || !messaging->RegisterListener([](SKSE::MessagingInterface::Message* a_msg) {
-			if (a_msg && a_msg->type == SKSE::MessagingInterface::kDataLoaded)
+			if (a_msg && a_msg->type == SKSE::MessagingInterface::kPostLoad)
+				FMC::HookClipCursorCalls();
+			else if (a_msg && a_msg->type == SKSE::MessagingInterface::kDataLoaded)
 				FMC::OnDataLoaded();
 		})) {
 		logger::error("Failed to register the SKSE message listener");
